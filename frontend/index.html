@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Character Chat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-decor">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+    </div>
+    
+    <div class="app-container" id="app">
+        <!-- Main Layout -->
+        <main class="main-canvas">
+            
+            <!-- Left Panel: Character Definition -->
+            <section class="panel definition-panel" id="definition-panel">
+                <div class="panel-header">
+                    <h1>AI Character Chat</h1>
+                    <p class="subtitle">Define constraints. Bring a character to life.</p>
+                </div>
+                
+                <form id="character-form" class="character-form">
+                    <div class="input-group">
+                        <label for="char-name">Character Name</label>
+                        <input type="text" id="char-name" required placeholder="e.g., Grog, Gilderoy, Dr. Vance" autocomplete="off">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="char-personality">Personality Description</label>
+                        <textarea id="char-personality" required rows="4" placeholder="Describe their voice, temperament, behavior... (1 paragraph)"></textarea>
+                    </div>
+                    
+                    <div class="input-group constraint-group">
+                        <label for="char-never-say">What they'd NEVER say <span class="badge">Rule</span></label>
+                        <input type="text" id="char-never-say" required placeholder="e.g., 'sorry', 'I don't know', 'honey'" autocomplete="off">
+                        <p class="input-hint">The strict negative constraint that makes them feel authentic.</p>
+                    </div>
+                    
+                    <button type="submit" id="btn-submit" class="btn-primary">
+                        <span>Bring to Life</span>
+                        <svg class="sparkle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m11.314 11.314l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
+                    </button>
+                </form>
+                
+                <div class="locked-indicator" id="locked-indicator">
+                    <div class="status-pill">
+                        <span class="pulse-dot"></span>
+                        <span id="locked-status-text">Character Live</span>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Right Panel: Chat Window -->
+            <section class="panel chat-panel hidden" id="chat-panel">
+                <div class="chat-header">
+                    <div class="chat-info">
+                        <h2 id="chat-title">Chat</h2>
+                        <span id="message-counter" class="message-counter">Message 0 of 5</span>
+                    </div>
+                    <button id="btn-restart" class="btn-secondary hidden">
+                        Restart & Tweak
+                    </button>
+                </div>
+                
+                <div class="chat-messages" id="chat-messages">
+                    <!-- Dynamic Messages go here -->
+                </div>
+                
+                <div class="chat-input-area" id="chat-input-area">
+                    <form id="chat-form" class="chat-form-input">
+                        <input type="text" id="chat-input" required placeholder="Type a message..." autocomplete="off">
+                        <button type="submit" id="btn-send" class="btn-send">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                        </button>
+                    </form>
+                </div>
+                <div id="chat-limit-message" class="chat-limit-message hidden">
+                    <span>Session complete. Click 'Restart & Tweak' to try again.</span>
+                </div>
+                <div id="chat-error-message" class="chat-error-message hidden">
+                    <span>They lost their train of thought. Try again.</span>
+                </div>
+            </section>
+            
+        </main>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
